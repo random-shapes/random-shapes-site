@@ -1,42 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { getGigs, formatDate } from '../lib/gigs';
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-const all = await getCollection('gigs');
-const upcoming = all.filter((g) => g.data.date >= today).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-const past = all.filter((g) => g.data.date < today).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const rendered = new Map(await Promise.all(all.map(async (g) => [g.id, (await render(g)).Content] as const)));
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const { upcoming, past } = getGigs();
 ---
 
 <Base title="Gigs">
   <h1>Gigs</h1>
 
-  <h2>Upcoming</h2>
   {
     upcoming.length === 0 ? (
-      <p class="muted">No upcoming gigs announced.</p>
+      <p class="muted">no upcoming gigs announced.</p>
     ) : (
       <ul class="gigs">
-        {upcoming.map((g) => {
-          const Content = rendered.get(g.id)!;
-          return (
-            <li class:list={{ cancelled: g.data.cancelled }}>
-              <h3>{g.data.venue}, {g.data.city}</h3>
-              <p class="muted">
-                <time datetime={g.data.date.toISOString().slice(0, 10)}>{fmt(g.data.date)}</time>
-                {g.data.time && ` at ${g.data.time}`}
-                {g.data.cancelled && ' (cancelled)'}
-              </p>
-              <Content />
-              {g.data.link && !g.data.cancelled && <p><a href={g.data.link}>{g.data.link}</a></p>}
-            </li>
-          );
-        })}
+        {upcoming.map((g) => (
+          <li class:list={{ cancelled: g.cancelled }}>
+            <h3>{g.venue}, {g.city}</h3>
+            <p class="muted">
+              <time datetime={g.date.toISOString().slice(0, 10)}>{formatDate(g.date)}</time>
+              {g.time && ` at ${g.time}`}
+              {g.cancelled && ' (cancelled)'}
+            </p>
+            {g.notes.map((n) => <p>{n}</p>)}
+            {g.link && !g.cancelled && <p><a href={g.link}>{g.link}</a></p>}
+          </li>
+        ))}
       </ul>
     )
   }
@@ -48,8 +36,8 @@ const fmt = (d: Date) =>
         <ul class="gigs">
           {past.map((g) => (
             <li>
-              <h3>{g.data.venue}, {g.data.city}</h3>
-              <p class="muted"><time datetime={g.data.date.toISOString().slice(0, 10)}>{fmt(g.data.date)}</time></p>
+              <h3>{g.venue}, {g.city}</h3>
+              <p class="muted"><time datetime={g.date.toISOString().slice(0, 10)}>{formatDate(g.date)}</time></p>
             </li>
           ))}
         </ul>

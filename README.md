@@ -4,22 +4,22 @@ Band website built with [Astro](https://astro.build), deployed to GitHub Pages.
 
 ## Adding a gig
 
-Add a markdown file to `src/content/gigs/` (e.g. `2027-03-05-the-venue.md`):
+All gigs live in one file, `src/content/gigs.md`. Add a block (order doesn't matter):
 
 ```md
----
-date: 2027-03-05
-venue: The Venue
-city: Town
-time: "20:00"          # optional
-link: https://... # optional
-cancelled: false       # optional
----
-Optional notes shown under the gig.
+## 2027-03-05 | the venue | town
+time: 20:00
+link: https://...
+cancelled: yes
+
+Optional free text shown under the gig. Blank line = new paragraph.
 ```
 
+`time`, `link`, `cancelled` and the free text are all optional. The `key: value` lines must come
+directly under the heading. A malformed block fails the build with a message saying which one.
+
 Gigs move to "Past" automatically once the date has passed (on the next build; the deploy
-workflow also runs on every push to `main`). Edit files directly on GitHub and commit to publish.
+workflow also runs on every push to `main`). Edit the file on GitHub and commit to publish.
 
 ## Development
 

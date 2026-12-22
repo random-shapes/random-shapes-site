@@ -1,41 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-const next = (await getCollection('gigs'))
-  .filter((g) => !g.data.cancelled && g.data.date >= today)
-  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())[0];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base>
 
-  <h2>music</h2>
-  <h3>crinkles</h3>
-  <p> listen to album crinkles</p>
+  <h2>album - crinkles</h2>
+  <p>seven tracks of angular grooves, odd time signatures, and space.</p> 
+  
   <iframe
     title="Random Shapes album on Spotify"
     src="https://open.spotify.com/embed/album/23zAtRLnTUWCmClwrFWdXW"
     height="152"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy"></iframe>
-
-  <h2>upcoming</h2>
-  {
-    next ? (
-      <p>
-        {fmt(next.data.date)}: {next.data.venue}, {next.data.city}. <a href={`${base}/gigs/`}
-        <br></br><br></br>
-        >All gigs</a>
-      </p>
-    ) : (
-      <p class="muted">
-        Nothing announced right now. <a href={`${base}/gigs/`}>Gigs</a>
-      </p>
-    )
-  }
+  
+  <h2>buy it</h2>
+  <p><a href="https://elasticstage.com/randomshapes">vinyl & cd</a></p><p><a href="https://randomshapespage.bandcamp.com/album/crinkles">digital</a></p>
 </Base>
