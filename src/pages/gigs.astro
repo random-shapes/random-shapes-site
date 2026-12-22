@@ -33,7 +33,7 @@ const fmt = (d: Date) =>
                 {g.data.cancelled && ' (cancelled)'}
               </p>
               <Content />
-              {g.data.ticketUrl && !g.data.cancelled && <p><a href={g.data.ticketUrl}>Tickets</a></p>}
+              {g.data.link && !g.data.cancelled && <p><a href={g.data.link}>{g.data.link}</a></p>}
             </li>
           );
         })}

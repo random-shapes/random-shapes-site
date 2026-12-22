@@ -13,21 +13,24 @@ const fmt = (d: Date) =>
 ---
 
 <Base>
-  <h1>Random Shapes</h1>
 
-  <h2>Listen</h2>
+  <h2>music</h2>
+  <h3>crinkles</h3>
+  <p> listen to album crinkles</p>
   <iframe
     title="Random Shapes album on Spotify"
     src="https://open.spotify.com/embed/album/23zAtRLnTUWCmClwrFWdXW"
-    height="352"
+    height="152"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy"></iframe>
 
-  <h2>Next gig</h2>
+  <h2>upcoming</h2>
   {
     next ? (
       <p>
-        {fmt(next.data.date)}: {next.data.venue}, {next.data.city}. <a href={`${base}/gigs/`}>All gigs</a>
+        {fmt(next.data.date)}: {next.data.venue}, {next.data.city}. <a href={`${base}/gigs/`}
+        <br></br><br></br>
+        >All gigs</a>
       </p>
     ) : (
       <p class="muted">

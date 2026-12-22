@@ -8,7 +8,7 @@ const gigs = defineCollection({
     venue: z.string(),
     city: z.string(),
     time: z.string().optional(),
-    ticketUrl: z.string().url().optional(),
+    link: z.string().url().optional(),
     cancelled: z.boolean().default(false),
   }),
 });

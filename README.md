@@ -12,7 +12,7 @@ date: 2027-03-05
 venue: The Venue
 city: Town
 time: "20:00"          # optional
-ticketUrl: https://... # optional
+link: https://... # optional
 cancelled: false       # optional
 ---
 Optional notes shown under the gig.
