@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'Random Shapes: a band.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: `${base}/`, label: 'Home' },
+  { href: `${base}/about/`, label: 'About' },
+  { href: `${base}/gigs/`, label: 'Gigs' },
+];
+const isCurrent = (href: string) => href.replace(/\/$/, '') === path || (href === `${base}/` && path === '/');
+const fullTitle = title ? `${title} | Random Shapes` : 'Random Shapes';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`${base}/`}>Random Shapes</a>
+      <nav aria-label="Main">
+        {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>© {new Date().getFullYear()} Random Shapes</footer>
+  </body>
+</html>

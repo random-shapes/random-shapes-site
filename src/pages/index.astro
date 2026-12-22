@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const next = (await getCollection('gigs'))
+  .filter((g) => !g.data.cancelled && g.data.date >= today)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())[0];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base>
+  <h1>Random Shapes</h1>
+
+  <h2>Listen</h2>
+  <iframe
+    title="Random Shapes album on Spotify"
+    src="https://open.spotify.com/embed/album/23zAtRLnTUWCmClwrFWdXW"
+    height="352"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"></iframe>
+
+  <h2>Next gig</h2>
+  {
+    next ? (
+      <p>
+        {fmt(next.data.date)}: {next.data.venue}, {next.data.city}. <a href={`${base}/gigs/`}>All gigs</a>
+      </p>
+    ) : (
+      <p class="muted">
+        Nothing announced right now. <a href={`${base}/gigs/`}>Gigs</a>
+      </p>
+    )
+  }
+</Base>
