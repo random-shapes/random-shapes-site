@@ -5,7 +5,7 @@
   --muted: #8a8a82;
   --rule: #3a3a36;
   --accent: #e8e85a;
-  --glow: 0 0 4px rgba(232, 232, 90, 0.9), 0 0 14px rgba(232, 232, 90, 0.5);
+  --glow: 0 0 4px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.5);
 }
 
 * {
@@ -56,37 +56,47 @@ header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 0.5rem 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px dashed var(--rule);
+  padding: 0.25rem 0 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
 }
 
 .brand {
-  font-size: 1.75rem;
-  font-weight: 400;
-  text-decoration: none;
-  color: var(--accent);
-  text-shadow: var(--glow);
+  display: block;
+  width: 16.35rem;
+  max-width: 100%;
+}
+
+.brand img {
+  display: block;
+  /* Account for the SVG's built-in horizontal whitespace. */
+  width: 132.23%;
+  margin-left: -16.12%;
+  height: auto;
+  filter: invert(1) brightness(0.88);
+  mix-blend-mode: screen;
 }
 
 .brand:hover,
 .brand:focus-visible {
-  text-shadow: none;
+  background: transparent;
+}
+
+.brand:focus-visible {
+  outline: 2px solid #e0e0e0;
+  outline-offset: 2px;
 }
 
 nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
 
 nav a {
+  color: #e0e0e0;
   text-decoration: none;
-}
-
-nav a[aria-current='page'] {
-  color: var(--accent);
-  text-shadow: var(--glow);
 }
 
 nav a[aria-current='page']::before {
@@ -98,7 +108,10 @@ nav a[aria-current='page']::after {
 }
 
 main {
-  padding: 2rem 0;
+  padding: 1.5rem 0 2rem;
+  background:
+    linear-gradient(rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.9)),
+    url('../content/random-shapes-bg.svg') center top / cover no-repeat;
 }
 
 h1,
@@ -114,8 +127,12 @@ h1 {
 }
 
 h1,
-h2 {
-  color: var(--accent);
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #fff;
   text-shadow: var(--glow);
 }
 
@@ -137,6 +154,34 @@ iframe {
   border: 0;
   color-scheme: normal;
   background: transparent;
+}
+
+.band-photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  opacity: 0.6;
+}
+
+.music-links {
+  display: grid;
+  gap: 1.75rem;
+  margin: 1.75rem 0 1rem;
+}
+
+.music-links h2 {
+  margin: 0 0 0.5rem;
+}
+
+.music-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.music-links-list > span {
+  display: inline-flex;
+  gap: 0.5rem;
 }
 
 .gigs {

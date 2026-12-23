@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import logo from '../content/random-shapes-logo.svg';
 
 interface Props {
   title?: string;
@@ -33,7 +34,7 @@ const fullTitle = title ? `${title} | Random Shapes` : 'Random Shapes';
   </head>
   <body>
     <header>
-      <a class="brand" href={`${base}/`}>Random Shapes</a>
+      <a class="brand" href={`${base}/`}><img src={logo.src} width={logo.width} height={logo.height} alt="Random Shapes" /></a>
       <nav aria-label="Main">
         {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
         <a href="https://www.instagram.com/random_shapes_band/" rel="noopener" target="_blank">instagram</a>
