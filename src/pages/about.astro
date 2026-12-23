@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import photo from '../content/random-shapes-photo.jpg';
 ---
 
 <Base title="About">
   <h2>About</h2>
+  <img class="band-photo" src={photo.src} width={photo.width} height={photo.height} alt="The three members of Random Shapes outdoors at night" />
   <p>random shapes is a three piece band from the southwest born out of late-night sessions experimenting with rhythm and melody.</p> 
   <p>Combining driving drums, melodic bass, and intricate guitar lines, the trio balances cinematic art-rock precision with raw, energetic grooves.</p>
 </Base>
