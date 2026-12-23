@@ -17,7 +17,8 @@ link: https://www.swinterfest.org.uk/
 
 ## 2027-02-05 | the pump | trowbridge
 
-## 2027-02-13 | the beehive | bow, london
+## 2027-02-13 | underground sound presents - the beehive | bow, london
 tickets: https://www.seetickets.com/event/underground-sound-presents-the-beehive/the-beehive-at-bow/3753510?src=RandomShapes
 
 ## 2027-02-27 | the ruze | chippenham
+link: https://theruze.co.uk/whats-on/
