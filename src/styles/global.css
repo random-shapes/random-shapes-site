@@ -110,7 +110,7 @@ nav a[aria-current='page']::after {
 main {
   --panel-background:
     linear-gradient(rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.9)),
-    url('../content/random-shapes-bg.svg') center top / cover no-repeat;
+    url('../content/random-shapes-bg.svg') center top / max(100%, 100vh) auto repeat-y;
   padding: 1.5rem 0 2rem;
   background: var(--panel-background);
 }
