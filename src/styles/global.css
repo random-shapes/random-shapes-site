@@ -156,6 +156,20 @@ iframe {
   background: transparent;
 }
 
+.bandcamp-player {
+  width: 350px;
+  height: 350px;
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .bandcamp-player {
+    width: min(280px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
 .band-photo {
   display: block;
   max-width: 100%;
