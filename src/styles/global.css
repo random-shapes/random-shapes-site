@@ -108,10 +108,38 @@ nav a[aria-current='page']::after {
 }
 
 main {
-  padding: 1.5rem 0 2rem;
-  background:
+  --panel-background:
     linear-gradient(rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.9)),
     url('../content/random-shapes-bg.svg') center top / cover no-repeat;
+  padding: 1.5rem 0 2rem;
+  background: var(--panel-background);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      background: none;
+    }
+
+    main::before {
+      content: '';
+      position: absolute;
+      inset: -4rem 0 0;
+      z-index: -1;
+      background: var(--panel-background);
+      animation: background-drift linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes background-drift {
+      to {
+        transform: translateY(4rem);
+      }
+    }
+  }
 }
 
 h1,
