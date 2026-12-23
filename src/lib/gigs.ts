@@ -6,6 +6,7 @@ export interface Gig {
   city: string;
   time?: string;
   link?: string;
+  tickets?: string;
   cancelled: boolean;
   notes: string[];
 }
@@ -30,12 +31,13 @@ export function parseGigs(source: string = raw): Gig[] {
     const fields: Record<string, string> = {};
     let i = 0;
     for (; i < rest.length; i++) {
-      const m = rest[i].match(/^(time|link|cancelled):\s*(.*)$/i);
+      const m = rest[i].match(/^(time|link|tickets|cancelled):\s*(.*)$/i);
       if (!m) break;
       fields[m[1].toLowerCase()] = m[2].trim();
     }
 
     if (fields.link && !/^https?:\/\//.test(fields.link)) fail(block, 'link must start with http:// or https://');
+    if (fields.tickets && !/^https?:\/\//.test(fields.tickets)) fail(block, 'tickets must start with http:// or https://');
 
     const notes = rest
       .slice(i)
@@ -50,6 +52,7 @@ export function parseGigs(source: string = raw): Gig[] {
       city,
       time: fields.time || undefined,
       link: fields.link || undefined,
+      tickets: fields.tickets || undefined,
       cancelled: /^(yes|true)$/i.test(fields.cancelled ?? ''),
       notes,
     };
