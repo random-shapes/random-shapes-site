@@ -10,12 +10,14 @@ All gigs live in one file, `src/content/gigs.md`. Add a block (order doesn't mat
 ## 2027-03-05 | the venue | town
 time: 20:00
 link: https://...
+tickets: https://...
 cancelled: yes
 
 Optional free text shown under the gig. Blank line = new paragraph.
 ```
 
-`time`, `link`, `cancelled` and the free text are all optional. The `key: value` lines must come
+`time`, `link`, `tickets`, `cancelled` and the free text are all optional. The `tickets` URL is
+displayed as a "tickets" link. The `key: value` lines must come
 directly under the heading. A malformed block fails the build with a message saying which one.
 
 Gigs move to "Past" automatically once the date has passed (on the next build; the deploy

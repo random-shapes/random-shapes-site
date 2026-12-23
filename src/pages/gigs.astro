@@ -23,6 +23,7 @@ const { upcoming, past } = getGigs();
             </p>
             {g.notes.map((n) => <p>{n}</p>)}
             {g.link && !g.cancelled && <p><a href={g.link}>{g.link}</a></p>}
+            {g.tickets && !g.cancelled && <p><a href={g.tickets}>tickets</a></p>}
           </li>
         ))}
       </ul>
