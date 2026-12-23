@@ -208,8 +208,14 @@ iframe {
   border-bottom: 1px dashed var(--rule);
 }
 
+.gigs:last-child li:last-child {
+  border-bottom: 0;
+}
+
 .gigs h3 {
   margin: 0;
+  color: var(--fg);
+  text-shadow: none;
 }
 
 .gigs p {
